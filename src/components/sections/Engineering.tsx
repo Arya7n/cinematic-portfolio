@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Reveal } from "@/components/animations/Reveal";
 import { TextReveal } from "@/components/animations/TextReveal";
-import { AccentCanvas } from "@/components/three/AccentCanvas";
 import { architectureEdges, architectureNodes } from "@/data/architecture";
 import { cn } from "@/lib/cn";
 
@@ -15,13 +14,9 @@ export function Engineering() {
   return (
     <section
       id="engineering"
-      className="relative overflow-hidden border-t border-line section-block"
+      className="relative border-t border-line section-block"
     >
-      <AccentCanvas
-        shape="icosa"
-        className="pointer-events-none absolute top-24 -left-8 h-32 w-32 opacity-50 sm:h-44 sm:w-44 lg:left-4"
-      />
-      <div className="section-pad relative">
+      <div className="section-pad">
         <p className="eyebrow mb-4 sm:mb-6">Scene 06 — Engineering</p>
         <TextReveal
           as="h2"

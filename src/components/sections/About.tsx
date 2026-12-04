@@ -2,17 +2,12 @@
 
 import { Reveal } from "@/components/animations/Reveal";
 import { TextReveal } from "@/components/animations/TextReveal";
-import { AccentCanvas } from "@/components/three/AccentCanvas";
 import { education, profile, stats, strengths } from "@/data/profile";
 
 export function About() {
   return (
-    <section id="about" className="relative overflow-hidden border-t border-line section-block">
-      <AccentCanvas
-        shape="icosa"
-        className="pointer-events-none absolute -right-8 top-16 h-40 w-40 opacity-70 sm:top-20 sm:right-6 sm:h-52 sm:w-52 lg:right-10 lg:h-64 lg:w-64"
-      />
-      <div className="section-pad relative">
+    <section id="about" className="relative border-t border-line section-block">
+      <div className="section-pad">
         <p className="eyebrow mb-4 sm:mb-6">Scene 03 — About</p>
         <TextReveal
           as="h2"
