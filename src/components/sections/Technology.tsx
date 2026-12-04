@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Reveal } from "@/components/animations/Reveal";
 import { TextReveal } from "@/components/animations/TextReveal";
+import { AccentCanvas } from "@/components/three/AccentCanvas";
 import { skillCategories } from "@/data/skills";
 import { cn } from "@/lib/cn";
 
@@ -14,8 +15,12 @@ export function Technology() {
     skillCategories[0];
 
   return (
-    <section id="tech" className="relative border-t border-line section-block">
-      <div className="section-pad">
+    <section id="tech" className="relative overflow-hidden border-t border-line section-block">
+      <AccentCanvas
+        shape="torus"
+        className="pointer-events-none absolute -left-10 bottom-8 h-36 w-36 opacity-55 sm:bottom-16 sm:left-4 sm:h-44 sm:w-44 lg:h-56 lg:w-56"
+      />
+      <div className="section-pad relative">
         <p className="eyebrow mb-4 sm:mb-6">Scene 04 — Technology</p>
         <TextReveal
           as="h2"
@@ -59,6 +64,11 @@ export function Technology() {
           <Reveal>
             <div className="glass relative min-h-[240px] overflow-hidden rounded-[1.25rem] p-5 sm:min-h-[320px] sm:rounded-[2rem] sm:p-8">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(79,140,255,0.14),transparent_45%)]" />
+              <AccentCanvas
+                shape="knot"
+                fade={false}
+                className="absolute -right-6 -bottom-8 h-28 w-28 opacity-50 sm:h-36 sm:w-36"
+              />
               <p className="eyebrow relative text-accent">{activeCategory.title}</p>
               <div className="relative mt-6 flex flex-wrap gap-2 sm:mt-8 sm:gap-3">
                 {activeCategory.items.map((item, index) => (

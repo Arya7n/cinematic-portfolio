@@ -59,7 +59,7 @@ export function HeroCanvas() {
             powerPreference: "high-performance",
           }}
         >
-          <ChromeSculpture />
+          <ChromeSculpture variant="hero" shape="knot" />
         </R3FCanvas>
       </Suspense>
     </div>

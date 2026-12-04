@@ -4,13 +4,18 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { TextReveal } from "@/components/animations/TextReveal";
+import { AccentCanvas } from "@/components/three/AccentCanvas";
 import { featuredProjects, moreProjects } from "@/data/projects";
 import { cn } from "@/lib/cn";
 
 export function Projects() {
   return (
-    <section id="work" className="relative border-t border-line section-block">
-      <div className="section-pad">
+    <section id="work" className="relative overflow-hidden border-t border-line section-block">
+      <AccentCanvas
+        shape="torus"
+        className="pointer-events-none absolute top-10 -right-8 h-32 w-32 opacity-45 sm:top-16 sm:right-4 sm:h-44 sm:w-44"
+      />
+      <div className="section-pad relative">
         <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-6">
           <div>
             <p className="eyebrow mb-4 sm:mb-6">Scene 05 — Selected work</p>
