@@ -1,6 +1,5 @@
 "use client";
 
-import { useMagnetic } from "@/hooks/useMagnetic";
 import { cn } from "@/lib/cn";
 
 type Props = {
@@ -20,45 +19,46 @@ export function MagneticButton({
   external,
   dataCursor = "view",
 }: Props) {
-  const magnetic = useMagnetic<HTMLAnchorElement | HTMLButtonElement>(0.4);
   const classes = cn(
-    "magnetic inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/15 px-5 py-3 text-sm tracking-wide text-white transition hover:border-accent hover:bg-accent-soft sm:w-auto sm:px-6",
+    "group relative inline-flex min-h-11 w-full items-center justify-center overflow-hidden rounded-full border border-white/20 px-5 py-3 text-sm tracking-wide text-white sm:w-auto sm:px-6",
+    "transition-[border-color,color] duration-300 ease-out hover:border-white hover:text-bg",
     className,
+  );
+
+  const fill = (
+    <span
+      aria-hidden
+      className="absolute inset-0 z-0 origin-bottom scale-y-0 bg-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
+    />
   );
 
   if (href) {
     return (
       <a
-        ref={magnetic.ref as React.RefObject<HTMLAnchorElement>}
         href={href}
         className={classes}
         data-cursor={dataCursor}
-        onMouseMove={
-          magnetic.onMouseMove as React.MouseEventHandler<HTMLAnchorElement>
-        }
-        onMouseLeave={magnetic.onMouseLeave}
         onClick={onClick}
         target={external ? "_blank" : undefined}
         rel={external ? "noreferrer" : undefined}
       >
-        {children}
+        {fill}
+        <span className="relative z-10 inline-flex items-center">
+          {children}
+        </span>
       </a>
     );
   }
 
   return (
     <button
-      ref={magnetic.ref as React.RefObject<HTMLButtonElement>}
       className={classes}
       data-cursor={dataCursor}
-      onMouseMove={
-        magnetic.onMouseMove as React.MouseEventHandler<HTMLButtonElement>
-      }
-      onMouseLeave={magnetic.onMouseLeave}
       onClick={onClick}
       type="button"
     >
-      {children}
+      {fill}
+      <span className="relative z-10 inline-flex items-center">{children}</span>
     </button>
   );
 }

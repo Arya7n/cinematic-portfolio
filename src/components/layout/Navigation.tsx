@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { navigation } from "@/data/navigation";
 import { profile, socials } from "@/data/profile";
-import { useMagnetic } from "@/hooks/useMagnetic";
 import { useUIStore } from "@/store/ui";
 import { cn } from "@/lib/cn";
 
@@ -13,7 +12,6 @@ export function Navigation() {
   const setNavOpen = useUIStore((s) => s.setNavOpen);
   const preloaderDone = useUIStore((s) => s.preloaderDone);
   const activeSection = useUIStore((s) => s.activeSection);
-  const menuButton = useMagnetic<HTMLButtonElement>(0.35);
 
   useEffect(() => {
     document.body.style.overflow = navOpen ? "hidden" : "";
@@ -60,11 +58,8 @@ export function Navigation() {
             </p>
           </div>
           <button
-            ref={menuButton.ref}
-            className="magnetic eyebrow touch-target inline-flex items-center rounded-full border border-white/15 px-4 py-2 text-silver hover:border-accent hover:text-white"
+            className="eyebrow touch-target inline-flex items-center rounded-full border border-white/15 px-4 py-2 text-silver transition-[border-color,color,background-color] duration-300 hover:border-white hover:bg-white hover:text-bg"
             data-cursor="view"
-            onMouseMove={menuButton.onMouseMove}
-            onMouseLeave={menuButton.onMouseLeave}
             onClick={() => setNavOpen(!navOpen)}
             aria-expanded={navOpen}
             aria-label="Toggle menu"
