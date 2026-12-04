@@ -1,0 +1,154 @@
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight, GitBranch } from "lucide-react";
+import type { Project } from "@/types";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+
+export function ProjectDetail({ project }: { project: Project }) {
+  return (
+    <article className="min-h-screen bg-bg text-white">
+      <div className="section-pad pt-28 pb-20">
+        <Link
+          href="/#work"
+          className="inline-flex items-center gap-2 text-sm text-silver transition hover:text-accent"
+        >
+          <ArrowLeft className="size-4" />
+          Back to work
+        </Link>
+
+        <p className="eyebrow mt-10 text-accent">
+          {project.featured ? "Featured project" : "Project"}
+          {project.status === "in-progress" ? " · In progress" : ""}
+        </p>
+        <h1 className="display mt-4 max-w-5xl text-[clamp(3rem,9vw,7rem)]">
+          {project.title}
+        </h1>
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-silver">
+          {project.description}
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          {project.live && (
+            <MagneticButton href={project.live} external>
+              Live demo <ArrowUpRight className="ml-2 size-4" />
+            </MagneticButton>
+          )}
+          {project.github && (
+            <MagneticButton href={project.github} external>
+              <GitBranch className="mr-2 size-4" /> GitHub
+            </MagneticButton>
+          )}
+        </div>
+
+        <div className="mt-10 flex flex-wrap gap-2">
+          {project.tech.map((tech) => (
+            <span
+              key={tech}
+              className="rounded-full border border-white/10 px-3 py-1 text-xs text-silver"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-16 grid gap-10 lg:grid-cols-2">
+          <section className="border border-line p-7">
+            <h2 className="display text-3xl">Overview</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              {project.overview ?? project.description}
+            </p>
+          </section>
+
+          <section className="border border-line p-7">
+            <h2 className="display text-3xl">Problem</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              {project.placeholders?.length
+                ? "[Placeholder] Detailed problem framing was not published on the source portfolio."
+                : "Solve a concrete developer or product workflow with a shipped end-to-end system."}
+            </p>
+          </section>
+
+          <section className="border border-line p-7">
+            <h2 className="display text-3xl">Architecture</h2>
+            {project.architectureNotes?.length ? (
+              <ul className="mt-4 space-y-3">
+                {project.architectureNotes.map((note) => (
+                  <li
+                    key={note}
+                    className="border-l border-accent/40 pl-4 text-sm text-muted"
+                  >
+                    {note}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                [Placeholder] Architecture write-up unavailable from source
+                content. Stack: {project.tech.join(", ")}.
+              </p>
+            )}
+          </section>
+
+          <section className="border border-line p-7">
+            <h2 className="display text-3xl">Contribution</h2>
+            {project.contribution?.length ? (
+              <ul className="mt-4 space-y-3">
+                {project.contribution.map((item) => (
+                  <li
+                    key={item}
+                    className="border-l border-white/15 pl-4 text-sm text-muted"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                [Placeholder] Role and contribution details beyond the public
+                description were not available on the source portfolio.
+              </p>
+            )}
+          </section>
+
+          <section className="border border-line p-7">
+            <h2 className="display text-3xl">Technical challenges</h2>
+            {project.challenges?.length ? (
+              <ul className="mt-4 space-y-3">
+                {project.challenges.map((item) => (
+                  <li
+                    key={item}
+                    className="border-l border-white/15 pl-4 text-sm text-muted"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                [Placeholder] Challenge notes were not published on the source
+                portfolio.
+              </p>
+            )}
+          </section>
+
+          <section className="border border-line p-7">
+            <h2 className="display text-3xl">Screenshots</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              [Placeholder] No project screenshots were available on the source
+              site. Live demo and GitHub links above are the visual references.
+            </p>
+            {project.live && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center gap-2 text-sm text-accent"
+              >
+                Open live experience <ArrowUpRight className="size-4" />
+              </a>
+            )}
+          </section>
+        </div>
+      </div>
+    </article>
+  );
+}

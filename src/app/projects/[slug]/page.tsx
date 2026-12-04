@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ProjectDetail } from "@/components/projects/ProjectDetail";
+import { Navigation } from "@/components/layout/Navigation";
+import {
+  getAllProjectSlugs,
+  getProjectBySlug,
+  projects,
+} from "@/data/projects";
+import { site } from "@/data/site";
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+export function generateStaticParams() {
+  return getAllProjectSlugs().map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+  if (!project) return { title: "Project not found" };
+
+  return {
+    title: project.title,
+    description: project.description,
+    openGraph: {
+      title: `${project.title} · ${site.name}`,
+      description: project.description,
+    },
+  };
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+  if (!project) notFound();
+
+  const index = projects.findIndex((item) => item.slug === slug);
+  const prev = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
+
+  return (
+    <>
+      <Navigation />
+      <ProjectDetail project={project} />
+      <nav className="section-pad flex items-center justify-between border-t border-line py-8 text-sm text-silver">
+        <a href={`/projects/${prev.slug}`} className="hover:text-accent">
+          ← {prev.title}
+        </a>
+        <a href={`/projects/${next.slug}`} className="hover:text-accent">
+          {next.title} →
+        </a>
+      </nav>
+    </>
+  );
+}
