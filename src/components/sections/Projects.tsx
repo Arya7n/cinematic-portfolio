@@ -57,7 +57,7 @@ export function Projects() {
                   {project.tech.slice(0, 5).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-white/10 px-3 py-1 text-[11px] text-silver sm:text-xs"
+                      className="glass-chip rounded-full px-3 py-1 text-[11px] text-silver sm:text-xs"
                     >
                       {tech}
                     </span>
@@ -76,7 +76,7 @@ export function Projects() {
                 <Link
                   href={`/projects/${project.slug}`}
                   className={cn(
-                    "group block h-full border border-line bg-bg-elevated/60 p-5 transition hover:border-accent/40 sm:p-6",
+                    "glass group block h-full rounded-2xl p-5 transition hover:border-white/25 sm:p-6",
                   )}
                   data-cursor="view"
                 >

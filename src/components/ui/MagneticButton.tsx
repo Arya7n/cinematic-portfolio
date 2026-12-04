@@ -20,8 +20,9 @@ export function MagneticButton({
   dataCursor = "view",
 }: Props) {
   const classes = cn(
-    "group relative inline-flex min-h-11 w-full items-center justify-center overflow-hidden rounded-full border border-white/20 px-5 py-3 text-sm tracking-wide sm:w-auto sm:px-6",
-    "transition-[border-color] duration-300 ease-out hover:border-white",
+    "group relative inline-flex min-h-11 w-full items-center justify-center overflow-hidden rounded-full px-5 py-3 text-sm tracking-wide sm:w-auto sm:px-6",
+    "glass-pill transition-[border-color,box-shadow,transform] duration-300 ease-out",
+    "hover:border-white/35 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_10px_30px_rgba(79,140,255,0.12)]",
     className,
   );
 

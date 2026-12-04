@@ -52,14 +52,14 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
 
         <div className="mt-12 grid gap-4 sm:mt-16 sm:gap-6 lg:grid-cols-2 lg:gap-10">
-          <section className="border border-line p-5 sm:p-7">
+          <section className="glass rounded-2xl p-5 sm:p-7">
             <h2 className="display text-2xl sm:text-3xl">Overview</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               {project.overview ?? project.description}
             </p>
           </section>
 
-          <section className="border border-line p-5 sm:p-7">
+          <section className="glass rounded-2xl p-5 sm:p-7">
             <h2 className="display text-2xl sm:text-3xl">Problem</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               {project.placeholders?.length
@@ -68,7 +68,7 @@ export function ProjectDetail({ project }: { project: Project }) {
             </p>
           </section>
 
-          <section className="border border-line p-5 sm:p-7">
+          <section className="glass rounded-2xl p-5 sm:p-7">
             <h2 className="display text-2xl sm:text-3xl">Architecture</h2>
             {project.architectureNotes?.length ? (
               <ul className="mt-4 space-y-3">
@@ -89,7 +89,7 @@ export function ProjectDetail({ project }: { project: Project }) {
             )}
           </section>
 
-          <section className="border border-line p-5 sm:p-7">
+          <section className="glass rounded-2xl p-5 sm:p-7">
             <h2 className="display text-2xl sm:text-3xl">Contribution</h2>
             {project.contribution?.length ? (
               <ul className="mt-4 space-y-3">
@@ -110,7 +110,7 @@ export function ProjectDetail({ project }: { project: Project }) {
             )}
           </section>
 
-          <section className="border border-line p-5 sm:p-7">
+          <section className="glass rounded-2xl p-5 sm:p-7">
             <h2 className="display text-2xl sm:text-3xl">Technical challenges</h2>
             {project.challenges?.length ? (
               <ul className="mt-4 space-y-3">
@@ -131,7 +131,7 @@ export function ProjectDetail({ project }: { project: Project }) {
             )}
           </section>
 
-          <section className="border border-line p-5 sm:p-7">
+          <section className="glass rounded-2xl p-5 sm:p-7">
             <h2 className="display text-2xl sm:text-3xl">Screenshots</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               [Placeholder] No project screenshots were available on the source

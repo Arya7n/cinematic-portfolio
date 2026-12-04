@@ -34,7 +34,7 @@ export function Engineering() {
 
         <div className="mt-10 grid gap-6 sm:mt-14 sm:gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[1.25rem] border border-line bg-charcoal p-4 sm:rounded-[2rem] sm:p-6 md:p-10">
+            <div className="glass relative overflow-hidden rounded-[1.25rem] p-4 sm:rounded-[2rem] sm:p-6 md:p-10">
               <div className="flex flex-wrap gap-2 sm:gap-3">
                 {architectureNodes.map((node, index) => (
                   <button
@@ -137,7 +137,7 @@ export function Engineering() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="flex h-full flex-col justify-center border border-line bg-bg-elevated p-5 sm:p-8">
+            <div className="glass flex h-full flex-col justify-center rounded-2xl p-5 sm:p-8">
               <p className="eyebrow text-accent">Active node</p>
               <h3 className="display mt-4 text-3xl sm:text-4xl">
                 {activeNode.label}

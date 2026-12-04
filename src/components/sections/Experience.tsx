@@ -22,7 +22,7 @@ export function Experience() {
           <div className="flex flex-col gap-5 sm:gap-8 lg:min-w-max lg:flex-row lg:gap-6">
             {experience.map((job, index) => (
               <Reveal key={job.id} delay={index * 0.05}>
-                <article className="w-full border border-line bg-bg-elevated/70 p-5 sm:p-7 lg:w-[min(34rem,80vw)]">
+                <article className="glass w-full rounded-2xl p-5 sm:p-7 lg:w-[min(34rem,80vw)]">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <p className="mono text-[11px] text-accent sm:text-xs">
                       {job.start} — {job.end}

@@ -79,7 +79,7 @@ export function Contact() {
                 target={item.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
                 data-cursor={item.cursor}
-                className="block border border-transparent p-3 transition hover:border-line sm:p-2"
+                className="glass block rounded-2xl p-4 transition hover:border-white/25 sm:p-5"
               >
                 <p className="eyebrow">{item.label}</p>
                 <p className="mt-3 break-all text-base text-white sm:text-lg">

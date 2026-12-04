@@ -40,39 +40,47 @@ export function Navigation() {
     <>
       <header
         className={cn(
-          "pointer-events-none fixed inset-x-0 top-0 z-50 section-pad pt-[calc(0.9rem+var(--safe-top))] pb-3 transition-opacity duration-700 sm:py-5",
+          "pointer-events-none fixed inset-x-0 top-0 z-50 transition-opacity duration-700",
           preloaderDone ? "opacity-100" : "opacity-0",
         )}
       >
-        <div className="pointer-events-auto flex items-center justify-between gap-3">
-          <a
-            href="#hero"
-            className="display touch-target inline-flex items-center text-base tracking-tight sm:text-lg md:text-xl"
-            data-cursor="view"
-          >
-            {profile.name}
-          </a>
-          <div className="hidden items-center gap-8 lg:flex">
-            <p className="eyebrow text-silver">
-              {profile.location} · {profile.availability}
-            </p>
+        <div className="glass-nav section-pad pt-[calc(0.9rem+var(--safe-top))] pb-3 sm:py-4">
+          <div className="pointer-events-auto flex items-center justify-between gap-3">
+            <a
+              href="#hero"
+              className="display touch-target inline-flex items-center text-base tracking-tight sm:text-lg md:text-xl"
+              data-cursor="view"
+            >
+              {profile.name}
+            </a>
+            <div className="hidden items-center gap-8 lg:flex">
+              <p className="eyebrow glass-chip rounded-full px-4 py-2 text-silver">
+                {profile.location} · {profile.availability}
+              </p>
+            </div>
+            <button
+              className="eyebrow glass-pill touch-target inline-flex items-center rounded-full px-4 py-2 text-silver transition-[border-color,color,background] duration-300 hover:border-white/40 hover:text-white"
+              data-cursor="view"
+              onClick={() => setNavOpen(!navOpen)}
+              aria-expanded={navOpen}
+              aria-label="Toggle menu"
+            >
+              {navOpen ? "Close" : "Menu"}
+            </button>
           </div>
-          <button
-            className="eyebrow touch-target inline-flex items-center rounded-full border border-white/15 px-4 py-2 text-silver transition-[border-color,color,background-color] duration-300 hover:border-white hover:bg-white hover:text-[#050505]"
-            data-cursor="view"
-            onClick={() => setNavOpen(!navOpen)}
-            aria-expanded={navOpen}
-            aria-label="Toggle menu"
-          >
-            {navOpen ? "Close" : "Menu"}
-          </button>
         </div>
       </header>
 
       <AnimatePresence>
         {navOpen && (
           <motion.nav
-            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-bg/97 px-5 pt-[calc(6.5rem+var(--safe-top))] pb-[calc(1.5rem+var(--safe-bottom))] backdrop-blur-xl sm:px-8 md:px-12"
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto px-5 pt-[calc(6.5rem+var(--safe-top))] pb-[calc(1.5rem+var(--safe-bottom))] sm:px-8 md:px-12"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(8,8,10,0.72) 0%, rgba(5,5,5,0.88) 100%)",
+              backdropFilter: "blur(28px) saturate(170%)",
+              WebkitBackdropFilter: "blur(28px) saturate(170%)",
+            }}
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}

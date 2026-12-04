@@ -57,14 +57,14 @@ export function Technology() {
           </div>
 
           <Reveal>
-            <div className="relative min-h-[240px] overflow-hidden rounded-[1.25rem] border border-line bg-charcoal/80 p-5 sm:min-h-[320px] sm:rounded-[2rem] sm:p-8">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(79,140,255,0.16),transparent_45%)]" />
+            <div className="glass relative min-h-[240px] overflow-hidden rounded-[1.25rem] p-5 sm:min-h-[320px] sm:rounded-[2rem] sm:p-8">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(79,140,255,0.14),transparent_45%)]" />
               <p className="eyebrow relative text-accent">{activeCategory.title}</p>
               <div className="relative mt-6 flex flex-wrap gap-2 sm:mt-8 sm:gap-3">
                 {activeCategory.items.map((item, index) => (
                   <span
                     key={item}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-silver sm:px-4 sm:py-2 sm:text-sm"
+                    className="glass-chip rounded-full px-3 py-1.5 text-xs text-silver sm:px-4 sm:py-2 sm:text-sm"
                     style={{
                       transform: `translateY(${(index % 3) * 4}px)`,
                     }}

@@ -104,21 +104,7 @@ export function Preloader() {
               transition={{ duration: 0.85, ease, delay: phase === "title" ? 0 : 0 }}
             />
 
-            <div className="overflow-hidden pb-1">
-              <motion.p
-                className="eyebrow tracking-[0.35em] text-white/55"
-                initial={{ y: "120%", opacity: 0 }}
-                animate={{
-                  y: phase === "intro" ? "120%" : 0,
-                  opacity: phase === "outro" ? 0 : phase === "intro" ? 0 : 1,
-                }}
-                transition={{ duration: 0.9, ease, delay: 0.05 }}
-              >
-                A cinematic portfolio
-              </motion.p>
-            </div>
-
-            <div className="mt-5 overflow-hidden">
+            <div className="overflow-hidden">
               <motion.h1
                 className="display text-[clamp(3.8rem,14vw,9.5rem)] text-white"
                 initial={{ y: "115%", opacity: 0 }}
@@ -130,7 +116,7 @@ export function Preloader() {
                       ? "-0.055em"
                       : "-0.03em",
                 }}
-                transition={{ duration: 1.05, ease, delay: 0.12 }}
+                transition={{ duration: 1.05, ease, delay: 0.08 }}
               >
                 {profile.name.toUpperCase()}
               </motion.h1>
@@ -149,7 +135,7 @@ export function Preloader() {
                         ? 0.35
                         : 1,
                 }}
-                transition={{ duration: 0.95, ease, delay: 0.28 }}
+                transition={{ duration: 0.95, ease, delay: 0.22 }}
               >
                 {profile.shortTitle}
               </motion.p>
