@@ -20,8 +20,8 @@ export function MagneticButton({
   dataCursor = "view",
 }: Props) {
   const classes = cn(
-    "group relative inline-flex min-h-11 w-full items-center justify-center overflow-hidden rounded-full border border-white/20 px-5 py-3 text-sm tracking-wide text-white sm:w-auto sm:px-6",
-    "transition-[border-color,color] duration-300 ease-out hover:border-white hover:text-bg",
+    "group relative inline-flex min-h-11 w-full items-center justify-center overflow-hidden rounded-full border border-white/20 px-5 py-3 text-sm tracking-wide sm:w-auto sm:px-6",
+    "transition-[border-color] duration-300 ease-out hover:border-white",
     className,
   );
 
@@ -30,6 +30,12 @@ export function MagneticButton({
       aria-hidden
       className="absolute inset-0 z-0 origin-bottom scale-y-0 bg-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
     />
+  );
+
+  const label = (
+    <span className="relative z-10 inline-flex items-center text-white transition-colors duration-300 group-hover:text-[#050505]">
+      {children}
+    </span>
   );
 
   if (href) {
@@ -43,9 +49,7 @@ export function MagneticButton({
         rel={external ? "noreferrer" : undefined}
       >
         {fill}
-        <span className="relative z-10 inline-flex items-center">
-          {children}
-        </span>
+        {label}
       </a>
     );
   }
@@ -58,7 +62,7 @@ export function MagneticButton({
       type="button"
     >
       {fill}
-      <span className="relative z-10 inline-flex items-center">{children}</span>
+      {label}
     </button>
   );
 }

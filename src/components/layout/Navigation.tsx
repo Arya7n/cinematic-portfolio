@@ -58,7 +58,7 @@ export function Navigation() {
             </p>
           </div>
           <button
-            className="eyebrow touch-target inline-flex items-center rounded-full border border-white/15 px-4 py-2 text-silver transition-[border-color,color,background-color] duration-300 hover:border-white hover:bg-white hover:text-bg"
+            className="eyebrow touch-target inline-flex items-center rounded-full border border-white/15 px-4 py-2 text-silver transition-[border-color,color,background-color] duration-300 hover:border-white hover:bg-white hover:text-[#050505]"
             data-cursor="view"
             onClick={() => setNavOpen(!navOpen)}
             aria-expanded={navOpen}
