@@ -5,35 +5,36 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 
 export function ProjectDetail({ project }: { project: Project }) {
   return (
-    <article className="min-h-screen bg-bg text-white">
-      <div className="section-pad pt-28 pb-20">
+    <article className="min-h-[100svh] bg-bg text-white">
+      <div className="section-pad pt-[calc(6.5rem+var(--safe-top))] pb-16 sm:pb-20">
         <Link
           href="/#work"
-          className="inline-flex items-center gap-2 text-sm text-silver transition hover:text-accent"
+          data-cursor="view"
+          className="touch-target inline-flex items-center gap-2 text-sm text-silver transition hover:text-accent"
         >
           <ArrowLeft className="size-4" />
           Back to work
         </Link>
 
-        <p className="eyebrow mt-10 text-accent">
+        <p className="eyebrow mt-8 text-accent sm:mt-10">
           {project.featured ? "Featured project" : "Project"}
           {project.status === "in-progress" ? " · In progress" : ""}
         </p>
-        <h1 className="display mt-4 max-w-5xl text-[clamp(3rem,9vw,7rem)]">
+        <h1 className="display mt-4 max-w-5xl text-[clamp(2.4rem,9vw,7rem)]">
           {project.title}
         </h1>
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-silver">
+        <p className="mt-5 max-w-3xl text-base leading-relaxed text-silver sm:mt-6 sm:text-lg">
           {project.description}
         </p>
 
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           {project.live && (
-            <MagneticButton href={project.live} external>
+            <MagneticButton href={project.live} external dataCursor="open">
               Live demo <ArrowUpRight className="ml-2 size-4" />
             </MagneticButton>
           )}
           {project.github && (
-            <MagneticButton href={project.github} external>
+            <MagneticButton href={project.github} external dataCursor="open">
               <GitBranch className="mr-2 size-4" /> GitHub
             </MagneticButton>
           )}
@@ -50,16 +51,16 @@ export function ProjectDetail({ project }: { project: Project }) {
           ))}
         </div>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-2">
-          <section className="border border-line p-7">
-            <h2 className="display text-3xl">Overview</h2>
+        <div className="mt-12 grid gap-4 sm:mt-16 sm:gap-6 lg:grid-cols-2 lg:gap-10">
+          <section className="border border-line p-5 sm:p-7">
+            <h2 className="display text-2xl sm:text-3xl">Overview</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               {project.overview ?? project.description}
             </p>
           </section>
 
-          <section className="border border-line p-7">
-            <h2 className="display text-3xl">Problem</h2>
+          <section className="border border-line p-5 sm:p-7">
+            <h2 className="display text-2xl sm:text-3xl">Problem</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               {project.placeholders?.length
                 ? "[Placeholder] Detailed problem framing was not published on the source portfolio."
@@ -67,8 +68,8 @@ export function ProjectDetail({ project }: { project: Project }) {
             </p>
           </section>
 
-          <section className="border border-line p-7">
-            <h2 className="display text-3xl">Architecture</h2>
+          <section className="border border-line p-5 sm:p-7">
+            <h2 className="display text-2xl sm:text-3xl">Architecture</h2>
             {project.architectureNotes?.length ? (
               <ul className="mt-4 space-y-3">
                 {project.architectureNotes.map((note) => (
@@ -88,8 +89,8 @@ export function ProjectDetail({ project }: { project: Project }) {
             )}
           </section>
 
-          <section className="border border-line p-7">
-            <h2 className="display text-3xl">Contribution</h2>
+          <section className="border border-line p-5 sm:p-7">
+            <h2 className="display text-2xl sm:text-3xl">Contribution</h2>
             {project.contribution?.length ? (
               <ul className="mt-4 space-y-3">
                 {project.contribution.map((item) => (
@@ -109,8 +110,8 @@ export function ProjectDetail({ project }: { project: Project }) {
             )}
           </section>
 
-          <section className="border border-line p-7">
-            <h2 className="display text-3xl">Technical challenges</h2>
+          <section className="border border-line p-5 sm:p-7">
+            <h2 className="display text-2xl sm:text-3xl">Technical challenges</h2>
             {project.challenges?.length ? (
               <ul className="mt-4 space-y-3">
                 {project.challenges.map((item) => (
@@ -130,8 +131,8 @@ export function ProjectDetail({ project }: { project: Project }) {
             )}
           </section>
 
-          <section className="border border-line p-7">
-            <h2 className="display text-3xl">Screenshots</h2>
+          <section className="border border-line p-5 sm:p-7">
+            <h2 className="display text-2xl sm:text-3xl">Screenshots</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               [Placeholder] No project screenshots were available on the source
               site. Live demo and GitHub links above are the visual references.

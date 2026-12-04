@@ -45,11 +45,19 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <Navigation />
       <ProjectDetail project={project} />
-      <nav className="section-pad flex items-center justify-between border-t border-line py-8 text-sm text-silver">
-        <a href={`/projects/${prev.slug}`} className="hover:text-accent">
+      <nav className="section-pad flex flex-col gap-4 border-t border-line py-6 text-sm text-silver sm:flex-row sm:items-center sm:justify-between sm:py-8">
+        <a
+          href={`/projects/${prev.slug}`}
+          data-cursor="view"
+          className="hover:text-accent"
+        >
           ← {prev.title}
         </a>
-        <a href={`/projects/${next.slug}`} className="hover:text-accent">
+        <a
+          href={`/projects/${next.slug}`}
+          data-cursor="view"
+          className="hover:text-accent sm:text-right"
+        >
           {next.title} →
         </a>
       </nav>

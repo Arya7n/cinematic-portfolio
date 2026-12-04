@@ -11,7 +11,7 @@ export function SectionIndicator() {
   return (
     <div
       className={cn(
-        "pointer-events-none fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col gap-3 md:flex",
+        "pointer-events-none fixed top-1/2 right-3 z-40 hidden -translate-y-1/2 flex-col gap-3 xl:flex",
         preloaderDone ? "opacity-100" : "opacity-0",
       )}
     >

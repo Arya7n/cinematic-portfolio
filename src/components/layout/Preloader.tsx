@@ -41,7 +41,7 @@ export function Preloader() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-[90] flex flex-col justify-between bg-bg px-6 py-8 md:px-10"
+          className="fixed inset-0 z-[90] flex flex-col justify-between bg-bg px-5 pt-[calc(1.5rem+var(--safe-top))] pb-[calc(1.5rem+var(--safe-bottom))] sm:px-6 sm:py-8 md:px-10"
           initial={{ opacity: 1 }}
           exit={{ y: "-100%", transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] } }}
         >

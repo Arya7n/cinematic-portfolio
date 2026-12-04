@@ -6,24 +6,24 @@ import { education, profile, stats, strengths } from "@/data/profile";
 
 export function About() {
   return (
-    <section id="about" className="relative border-t border-line py-24 md:py-36">
+    <section id="about" className="relative border-t border-line section-block">
       <div className="section-pad">
-        <p className="eyebrow mb-6">Scene 03 — About</p>
+        <p className="eyebrow mb-4 sm:mb-6">Scene 03 — About</p>
         <TextReveal
           as="h2"
           text="Profile"
-          className="display text-[clamp(3rem,8vw,6rem)]"
+          className="display text-[clamp(2.6rem,8vw,6rem)]"
         />
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="mt-8 grid gap-10 sm:mt-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
           <Reveal>
-            <p className="max-w-3xl text-xl leading-relaxed text-silver md:text-2xl md:leading-relaxed">
+            <p className="max-w-3xl text-base leading-relaxed text-silver sm:text-xl md:text-2xl md:leading-relaxed">
               {profile.summary}
             </p>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="space-y-6 border-l border-line pl-6">
+            <div className="space-y-6 border-t border-line pt-6 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
               <div>
                 <p className="eyebrow">Education</p>
                 <p className="mt-2 text-lg text-white">{education.degree}</p>
@@ -44,10 +44,10 @@ export function About() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-6 border-y border-line py-10 md:grid-cols-3">
+        <div className="mt-10 grid gap-6 border-y border-line py-8 sm:mt-16 sm:py-10 md:grid-cols-3">
           {stats.map((stat) => (
             <Reveal key={stat.label}>
-              <p className="display text-5xl text-white md:text-6xl">
+              <p className="display text-4xl text-white sm:text-5xl md:text-6xl">
                 {stat.decimals
                   ? stat.value.toFixed(stat.decimals)
                   : stat.value}
@@ -58,15 +58,15 @@ export function About() {
           ))}
         </div>
 
-        <div className="mt-16">
-          <p className="eyebrow mb-8">What I bring</p>
+        <div className="mt-12 sm:mt-16">
+          <p className="eyebrow mb-6 sm:mb-8">What I bring</p>
           <div className="grid gap-8 md:grid-cols-3">
             {strengths.map((item, index) => (
               <Reveal key={item.id} delay={index * 0.05}>
                 <p className="mono text-xs text-accent">
                   {String(index + 1).padStart(2, "0")}
                 </p>
-                <h3 className="display mt-3 text-3xl">{item.title}</h3>
+                <h3 className="display mt-3 text-2xl sm:text-3xl">{item.title}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted">
                   {item.description}
                 </p>

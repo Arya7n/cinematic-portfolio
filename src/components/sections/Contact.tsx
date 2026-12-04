@@ -9,18 +9,18 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-line py-24 md:py-40"
+      className="relative overflow-hidden border-t border-line section-block pb-[calc(var(--section-y)+var(--safe-bottom))]"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(79,140,255,0.14),transparent_40%)]" />
       <div className="section-pad relative">
-        <p className="eyebrow mb-6">Scene 08 — Outro</p>
+        <p className="eyebrow mb-4 sm:mb-6">Scene 08 — Outro</p>
         <TextReveal
           as="h2"
           text={profile.contactHeadline}
-          className="display max-w-5xl text-[clamp(2.6rem,8vw,6.5rem)]"
+          className="display max-w-5xl text-[clamp(2.2rem,8vw,6.5rem)]"
         />
         <Reveal>
-          <p className="mt-8 max-w-2xl text-lg text-silver">
+          <p className="mt-6 max-w-2xl text-base text-silver sm:mt-8 sm:text-lg">
             {profile.contactIntro}
           </p>
           <p className="mt-4 max-w-2xl text-sm text-muted">
@@ -29,33 +29,48 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <MagneticButton href={`mailto:${profile.email}`}>
+          <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap">
+            <MagneticButton
+              href={`mailto:${profile.email}`}
+              dataCursor="mail"
+            >
               Email {profile.email}
             </MagneticButton>
-            <MagneticButton href={profile.resume} external>
+            <MagneticButton
+              href={profile.resume}
+              external
+              dataCursor="open"
+            >
               Download resume
             </MagneticButton>
           </div>
         </Reveal>
 
-        <div className="mt-16 grid gap-4 border-t border-line pt-10 md:grid-cols-4">
+        <div className="mt-12 grid gap-3 border-t border-line pt-8 sm:mt-16 sm:gap-4 sm:pt-10 md:grid-cols-2 xl:grid-cols-4">
           {[
-            { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+            {
+              label: "Email",
+              value: profile.email,
+              href: `mailto:${profile.email}`,
+              cursor: "mail" as const,
+            },
             {
               label: "LinkedIn",
               value: "Aryan",
               href: socials.find((s) => s.label === "LinkedIn")?.href ?? "#",
+              cursor: "open" as const,
             },
             {
               label: "GitHub",
               value: "Arya7n",
               href: socials.find((s) => s.label === "GitHub")?.href ?? "#",
+              cursor: "open" as const,
             },
             {
               label: "Phone",
               value: profile.phone,
               href: profile.phoneHref,
+              cursor: "view" as const,
             },
           ].map((item) => (
             <Reveal key={item.label}>
@@ -63,16 +78,19 @@ export function Contact() {
                 href={item.href}
                 target={item.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="block border border-transparent p-2 transition hover:border-line"
+                data-cursor={item.cursor}
+                className="block border border-transparent p-3 transition hover:border-line sm:p-2"
               >
                 <p className="eyebrow">{item.label}</p>
-                <p className="mt-3 text-lg text-white">{item.value}</p>
+                <p className="mt-3 break-all text-base text-white sm:text-lg">
+                  {item.value}
+                </p>
               </a>
             </Reveal>
           ))}
         </div>
 
-        <footer className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
+        <footer className="mt-14 flex flex-col gap-4 border-t border-line pt-8 sm:mt-20 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div>
             <p className="display text-xl">{profile.name}</p>
             <p className="mt-1 text-sm text-muted">{profile.title}</p>

@@ -14,17 +14,17 @@ export function Engineering() {
   return (
     <section
       id="engineering"
-      className="relative border-t border-line py-24 md:py-36"
+      className="relative border-t border-line section-block"
     >
       <div className="section-pad">
-        <p className="eyebrow mb-6">Scene 06 — Engineering</p>
+        <p className="eyebrow mb-4 sm:mb-6">Scene 06 — Engineering</p>
         <TextReveal
           as="h2"
           text="How I build"
-          className="display text-[clamp(3rem,8vw,6rem)]"
+          className="display text-[clamp(2.6rem,8vw,6rem)]"
         />
         <Reveal>
-          <p className="mt-6 max-w-2xl text-silver">
+          <p className="mt-5 max-w-2xl text-sm text-silver sm:mt-6 sm:text-base">
             An architecture visualization grounded in systems I ship: NestJS /
             Express services, Redis + BullMQ, and PostgreSQL / MongoDB data
             layers. Interactive explanations only — not a fabricated production
@@ -32,10 +32,10 @@ export function Engineering() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="mt-10 grid gap-6 sm:mt-14 sm:gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[2rem] border border-line bg-charcoal p-6 md:p-10">
-              <div className="flex flex-wrap gap-3">
+            <div className="relative overflow-hidden rounded-[1.25rem] border border-line bg-charcoal p-4 sm:rounded-[2rem] sm:p-6 md:p-10">
+              <div className="flex flex-wrap gap-2 sm:gap-3">
                 {architectureNodes.map((node, index) => (
                   <button
                     key={node.id}
@@ -43,8 +43,9 @@ export function Engineering() {
                     onMouseEnter={() => setActive(node.id)}
                     onFocus={() => setActive(node.id)}
                     onClick={() => setActive(node.id)}
+                    data-cursor="view"
                     className={cn(
-                      "rounded-full border px-4 py-2 text-sm transition",
+                      "rounded-full border px-3 py-2 text-xs transition sm:px-4 sm:text-sm",
                       active === node.id
                         ? "border-accent bg-accent-soft text-white"
                         : "border-white/10 text-silver hover:border-white/30",
@@ -58,8 +59,12 @@ export function Engineering() {
                 ))}
               </div>
 
-              <div className="mt-10 hidden md:block">
-                <svg viewBox="0 0 800 180" className="h-44 w-full" aria-hidden>
+              <div className="mt-8 scroll-x md:mt-10 md:overflow-visible">
+                <svg
+                  viewBox="0 0 800 180"
+                  className="h-36 min-w-[36rem] w-full sm:h-44 md:min-w-0"
+                  aria-hidden
+                >
                   {architectureEdges.map(([from, to], index) => {
                     const fromIndex = architectureNodes.findIndex(
                       (n) => n.id === from,
@@ -132,9 +137,11 @@ export function Engineering() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="flex h-full flex-col justify-center border border-line bg-bg-elevated p-8">
+            <div className="flex h-full flex-col justify-center border border-line bg-bg-elevated p-5 sm:p-8">
               <p className="eyebrow text-accent">Active node</p>
-              <h3 className="display mt-4 text-4xl">{activeNode.label}</h3>
+              <h3 className="display mt-4 text-3xl sm:text-4xl">
+                {activeNode.label}
+              </h3>
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 {activeNode.detail}
               </p>

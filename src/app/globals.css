@@ -12,6 +12,10 @@
   --accent: #4f8cff;
   --accent-soft: rgba(79, 140, 255, 0.16);
   --grain-opacity: 0.045;
+  --section-y: clamp(4.5rem, 10vw, 9rem);
+  --pad-x: clamp(1rem, 4.5vw, 4rem);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @theme inline {
@@ -38,16 +42,19 @@ html {
   background: var(--bg);
   color: var(--white);
   scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100%;
+  min-height: 100dvh;
   background: var(--bg);
   color: var(--white);
   font-family: var(--font-outfit), sans-serif;
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
@@ -69,7 +76,8 @@ button {
 }
 
 img,
-canvas {
+canvas,
+svg {
   display: block;
   max-width: 100%;
 }
@@ -88,7 +96,8 @@ canvas {
 .display {
   font-family: var(--font-syne), sans-serif;
   letter-spacing: -0.04em;
-  line-height: 0.92;
+  line-height: 0.94;
+  overflow-wrap: anywhere;
 }
 
 .mono {
@@ -98,13 +107,17 @@ canvas {
 }
 
 .section-pad {
-  padding-inline: clamp(1.25rem, 4vw, 4rem);
+  padding-inline: var(--pad-x);
+}
+
+.section-block {
+  padding-block: var(--section-y);
 }
 
 .eyebrow {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  font-size: clamp(0.62rem, 1.6vw, 0.7rem);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -114,9 +127,41 @@ canvas {
   will-change: transform;
 }
 
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
 .custom-cursor-active,
 .custom-cursor-active * {
   cursor: none !important;
+}
+
+.scroll-x {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(79, 140, 255, 0.45) transparent;
+}
+
+.scroll-x::-webkit-scrollbar {
+  height: 4px;
+}
+
+.scroll-x::-webkit-scrollbar-thumb {
+  background: rgba(79, 140, 255, 0.45);
+  border-radius: 999px;
+}
+
+@media (max-width: 767px) {
+  .grain::before {
+    opacity: 0.03;
+  }
+
+  .display {
+    letter-spacing: -0.03em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

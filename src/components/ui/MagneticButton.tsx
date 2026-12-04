@@ -9,6 +9,7 @@ type Props = {
   children: React.ReactNode;
   className?: string;
   external?: boolean;
+  dataCursor?: "view" | "open" | "mail" | "drag";
 };
 
 export function MagneticButton({
@@ -17,10 +18,11 @@ export function MagneticButton({
   children,
   className,
   external,
+  dataCursor = "view",
 }: Props) {
-  const magnetic = useMagnetic<HTMLAnchorElement | HTMLButtonElement>(0.45);
+  const magnetic = useMagnetic<HTMLAnchorElement | HTMLButtonElement>(0.4);
   const classes = cn(
-    "magnetic inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm tracking-wide text-white transition hover:border-accent hover:bg-accent-soft",
+    "magnetic inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/15 px-5 py-3 text-sm tracking-wide text-white transition hover:border-accent hover:bg-accent-soft sm:w-auto sm:px-6",
     className,
   );
 
@@ -30,7 +32,10 @@ export function MagneticButton({
         ref={magnetic.ref as React.RefObject<HTMLAnchorElement>}
         href={href}
         className={classes}
-        onMouseMove={magnetic.onMouseMove as React.MouseEventHandler<HTMLAnchorElement>}
+        data-cursor={dataCursor}
+        onMouseMove={
+          magnetic.onMouseMove as React.MouseEventHandler<HTMLAnchorElement>
+        }
         onMouseLeave={magnetic.onMouseLeave}
         onClick={onClick}
         target={external ? "_blank" : undefined}
@@ -45,7 +50,10 @@ export function MagneticButton({
     <button
       ref={magnetic.ref as React.RefObject<HTMLButtonElement>}
       className={classes}
-      onMouseMove={magnetic.onMouseMove as React.MouseEventHandler<HTMLButtonElement>}
+      data-cursor={dataCursor}
+      onMouseMove={
+        magnetic.onMouseMove as React.MouseEventHandler<HTMLButtonElement>
+      }
       onMouseLeave={magnetic.onMouseLeave}
       onClick={onClick}
       type="button"

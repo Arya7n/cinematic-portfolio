@@ -25,6 +25,7 @@ function WebGLFallback() {
 
 export function HeroCanvas() {
   const reducedMotion = useUIStore((s) => s.reducedMotion);
+  const isTouch = useUIStore((s) => s.isTouch);
   const [supported, setSupported] = useState(true);
   const [ready, setReady] = useState(false);
 
@@ -47,9 +48,16 @@ export function HeroCanvas() {
     <div className="absolute inset-0">
       <Suspense fallback={<WebGLFallback />}>
         <R3FCanvas
-          dpr={[1, 1.5]}
-          camera={{ position: [0, 0.2, 4.2], fov: 42 }}
-          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+          dpr={isTouch ? [1, 1.25] : [1, 1.5]}
+          camera={{
+            position: isTouch ? [0, 0.15, 4.8] : [0, 0.2, 4.2],
+            fov: isTouch ? 46 : 42,
+          }}
+          gl={{
+            antialias: !isTouch,
+            alpha: true,
+            powerPreference: "high-performance",
+          }}
         >
           <ChromeSculpture />
         </R3FCanvas>

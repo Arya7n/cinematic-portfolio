@@ -14,23 +14,23 @@ export function Technology() {
     skillCategories[0];
 
   return (
-    <section id="tech" className="relative border-t border-line py-24 md:py-36">
+    <section id="tech" className="relative border-t border-line section-block">
       <div className="section-pad">
-        <p className="eyebrow mb-6">Scene 04 — Technology</p>
+        <p className="eyebrow mb-4 sm:mb-6">Scene 04 — Technology</p>
         <TextReveal
           as="h2"
           text="Ecosystem"
-          className="display text-[clamp(3rem,8vw,6rem)]"
+          className="display text-[clamp(2.6rem,8vw,6rem)]"
         />
         <Reveal>
-          <p className="mt-6 max-w-2xl text-silver">
-            Technologies from the live portfolio, grouped for clarity — hover a
+          <p className="mt-5 max-w-2xl text-sm text-silver sm:mt-6 sm:text-base">
+            Technologies from the live portfolio, grouped for clarity — select a
             category to inspect the constellation.
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="space-y-2">
+        <div className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+          <div className="space-y-1 sm:space-y-2">
             {skillCategories.map((category) => (
               <button
                 key={category.id}
@@ -38,17 +38,18 @@ export function Technology() {
                 onMouseEnter={() => setActive(category.id)}
                 onFocus={() => setActive(category.id)}
                 onClick={() => setActive(category.id)}
+                data-cursor="view"
                 className={cn(
-                  "flex w-full items-center justify-between border-b border-line px-1 py-4 text-left transition",
+                  "flex w-full items-center justify-between gap-3 border-b border-line px-1 py-3.5 text-left transition sm:py-4",
                   active === category.id
                     ? "text-white"
                     : "text-white/40 hover:text-white/80",
                 )}
               >
-                <span className="display text-2xl md:text-3xl">
+                <span className="display text-xl sm:text-2xl md:text-3xl">
                   {category.title}
                 </span>
-                <span className="mono text-xs text-accent">
+                <span className="mono shrink-0 text-xs text-accent">
                   {String(category.items.length).padStart(2, "0")}
                 </span>
               </button>
@@ -56,14 +57,14 @@ export function Technology() {
           </div>
 
           <Reveal>
-            <div className="relative min-h-[320px] overflow-hidden rounded-[2rem] border border-line bg-charcoal/80 p-8">
+            <div className="relative min-h-[240px] overflow-hidden rounded-[1.25rem] border border-line bg-charcoal/80 p-5 sm:min-h-[320px] sm:rounded-[2rem] sm:p-8">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(79,140,255,0.16),transparent_45%)]" />
               <p className="eyebrow relative text-accent">{activeCategory.title}</p>
-              <div className="relative mt-8 flex flex-wrap gap-3">
+              <div className="relative mt-6 flex flex-wrap gap-2 sm:mt-8 sm:gap-3">
                 {activeCategory.items.map((item, index) => (
                   <span
                     key={item}
-                    className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-silver"
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-silver sm:px-4 sm:py-2 sm:text-sm"
                     style={{
                       transform: `translateY(${(index % 3) * 4}px)`,
                     }}
