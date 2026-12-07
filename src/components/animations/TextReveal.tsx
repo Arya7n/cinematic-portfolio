@@ -61,12 +61,27 @@ export function TextReveal({
   }, [delay, once, reducedMotion, text]);
 
   return (
-    <Tag ref={ref as never} className={cn("overflow-hidden", className)}>
-      {text.split("").map((char, index) => (
-        <span key={`${char}-${index}`} className="inline-block overflow-hidden">
-          <span data-char className="inline-block will-change-transform">
-            {char === " " ? "\u00A0" : char}
+    <Tag
+      ref={ref as never}
+      aria-label={text}
+      className={cn("overflow-hidden", className)}
+    >
+      {text.split(" ").map((word, wordIndex, words) => (
+        <span key={`${word}-${wordIndex}`} aria-hidden="true">
+          {/* Words stay whole; wrapping happens only between words. */}
+          <span className="inline-block whitespace-nowrap">
+            {word.split("").map((char, index) => (
+              <span
+                key={`${char}-${index}`}
+                className="inline-block overflow-hidden"
+              >
+                <span data-char className="inline-block will-change-transform">
+                  {char}
+                </span>
+              </span>
+            ))}
           </span>
+          {wordIndex < words.length - 1 ? " " : null}
         </span>
       ))}
     </Tag>

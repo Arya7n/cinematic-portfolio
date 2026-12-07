@@ -62,8 +62,8 @@ export function HeroCanvas() {
         <R3FCanvas
           dpr={isTouch ? [1, 1.25] : [1, 1.5]}
           camera={{
-            position: isTouch ? [0, 0.15, 4.8] : [0, 0.2, 4.2],
-            fov: isTouch ? 46 : 42,
+            position: isTouch ? [0, 0.1, 6.2] : [0, 0.2, 7.4],
+            fov: isTouch ? 44 : 40,
           }}
           gl={{
             antialias: !isTouch,

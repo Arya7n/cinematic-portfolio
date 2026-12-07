@@ -20,7 +20,7 @@ export function Hero() {
     const ctx = gsap.context(() => {
       if (reducedMotion) {
         gsap.set(
-          "[data-hero], [data-hero-bg], [data-hero-3d], [data-hero-char], [data-hero-support], [data-hero-scroll]",
+          "[data-hero], [data-hero-bg], [data-hero-3d], [data-hero-char], [data-hero-support]",
           { clearProps: "all", opacity: 1, y: 0, scale: 1 },
         );
         return;
@@ -45,12 +45,6 @@ export function Hero() {
           { y: 20, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.7, stagger: 0.07 },
           "-=0.35",
-        )
-        .fromTo(
-          "[data-hero-scroll]",
-          { opacity: 0 },
-          { opacity: 1, duration: 0.5 },
-          "-=0.15",
         );
     }, sectionRef);
 
@@ -77,7 +71,7 @@ export function Hero() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] items-end overflow-hidden pb-12 sm:pb-16 md:min-h-screen md:items-center md:pb-0"
+      className="relative flex min-h-[100svh] items-end overflow-hidden pb-12 sm:pb-16 lg:min-h-screen lg:items-center lg:pb-0"
       style={
         {
           "--parallax-x": "0px",
@@ -94,17 +88,18 @@ export function Hero() {
             "translate3d(var(--parallax-x), var(--parallax-y), 0) scale(1.04)",
         }}
       >
+        {/* Sculpture sits in the upper-right on phones and the right half on larger screens. */}
         <div
           data-hero-3d
-          className="absolute inset-0 opacity-0 max-md:opacity-70"
+          className="hero-sculpture absolute top-[4rem] right-0 h-[38svh] w-full opacity-0 lg:top-0 lg:h-full lg:w-[54%]"
         >
           <HeroCanvas />
         </div>
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,5,0.35)_0%,rgba(5,5,5,0.2)_40%,rgba(5,5,5,0.88)_100%)] md:bg-[radial-gradient(circle_at_center,transparent_18%,rgba(5,5,5,0.55)_70%,#050505_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,5,0.2)_0%,rgba(5,5,5,0.1)_35%,rgba(5,5,5,0.92)_78%,#050505_100%)] lg:bg-[linear-gradient(90deg,#050505_0%,rgba(5,5,5,0.78)_32%,rgba(5,5,5,0.1)_62%,rgba(5,5,5,0.35)_100%)]" />
       </div>
 
-      <div className="relative z-10 section-pad w-full pt-[calc(5.5rem+var(--safe-top))]">
-        <div className="grid gap-8 sm:gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+      <div className="relative z-10 section-pad w-full pt-[calc(4rem+38svh+var(--safe-top))] pb-2 lg:pt-[calc(5.5rem+var(--safe-top))]">
+        <div className="max-w-full lg:max-w-[52%]">
           <div className="min-w-0">
             <p
               data-hero-support
@@ -112,18 +107,29 @@ export function Hero() {
             >
               {profile.name} · {profile.shortTitle}
             </p>
-            <h1 className="display text-[clamp(2.6rem,12vw,8.5rem)] text-white">
-              {profile.heroHeadline.split("").map((char, index) => (
-                <span
-                  key={`${char}-${index}`}
-                  className="inline-block overflow-hidden"
-                >
-                  <span
-                    data-hero-char
-                    className="inline-block translate-y-[110%] opacity-0"
-                  >
-                    {char === " " ? "\u00A0" : char}
+            <h1
+              aria-label={profile.heroHeadline}
+              className="display text-[clamp(2.5rem,11.5vw,4.5rem)] text-white lg:text-[clamp(3rem,6.2vw,6.5rem)]"
+            >
+              {profile.heroHeadline.split(" ").map((word, wordIndex, words) => (
+                <span key={`${word}-${wordIndex}`} aria-hidden="true">
+                  {/* Words stay whole; wrapping happens only between words. */}
+                  <span className="inline-block whitespace-nowrap">
+                    {word.split("").map((char, index) => (
+                      <span
+                        key={`${char}-${index}`}
+                        className="inline-block overflow-hidden"
+                      >
+                        <span
+                          data-hero-char
+                          className="inline-block translate-y-[110%] opacity-0"
+                        >
+                          {char}
+                        </span>
+                      </span>
+                    ))}
                   </span>
+                  {wordIndex < words.length - 1 ? " " : null}
                 </span>
               ))}
             </h1>
@@ -149,7 +155,7 @@ export function Hero() {
 
           <div
             data-hero-support
-            className="flex flex-col gap-5 border-t border-line pt-5 opacity-0 sm:gap-6 sm:pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
+            className="mt-8 flex flex-col gap-4 border-t border-line pt-5 opacity-0 sm:mt-10 sm:pt-6"
           >
             <p className="text-sm leading-relaxed text-muted">
               {profile.location} · {profile.availability}
@@ -173,15 +179,6 @@ export function Hero() {
                   {social.label}
                 </a>
               ))}
-            </div>
-            <div
-              data-hero-scroll
-              className="mt-2 hidden items-center gap-3 opacity-0 sm:flex"
-            >
-              <span className="eyebrow">Scroll</span>
-              <span className="relative h-10 w-px overflow-hidden bg-white/15">
-                <span className="absolute inset-x-0 top-0 h-1/2 animate-pulse bg-accent" />
-              </span>
             </div>
           </div>
         </div>

@@ -18,11 +18,11 @@ export function Experience() {
           className="display text-[clamp(2.6rem,8vw,6rem)]"
         />
 
-        <div className="mt-10 sm:mt-14 lg:scroll-x lg:pb-4">
-          <div className="flex flex-col gap-5 sm:gap-8 lg:min-w-max lg:flex-row lg:gap-6">
+        <div className="mt-10 sm:mt-14">
+          <div className="grid grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-2 lg:gap-6">
             {experience.map((job, index) => (
-              <Reveal key={job.id} delay={index * 0.05}>
-                <article className="glass w-full rounded-2xl p-5 sm:p-7 lg:w-[min(34rem,80vw)]">
+              <Reveal key={job.id} delay={index * 0.05} className="min-w-0">
+                <article className="glass h-full w-full rounded-2xl p-5 sm:p-7">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <p className="mono text-[11px] text-accent sm:text-xs">
                       {job.start} — {job.end}
