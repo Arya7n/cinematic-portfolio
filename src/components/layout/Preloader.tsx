@@ -11,12 +11,17 @@ const cinematic = [0.76, 0, 0.24, 1] as const;
 export function Preloader() {
   const setPreloaderDone = useUIStore((s) => s.setPreloaderDone);
   const reducedMotion = useUIStore((s) => s.reducedMotion);
-  const [visible, setVisible] = useState(true);
+  // The intro plays once per page load. If it already finished (for example
+  // when coming back from a project page via client-side navigation), skip it.
+  const [alreadyPlayed] = useState(() => useUIStore.getState().preloaderDone);
+  const [visible, setVisible] = useState(!alreadyPlayed);
   const [phase, setPhase] = useState<"intro" | "title" | "hold" | "outro">(
     "intro",
   );
 
   useEffect(() => {
+    if (alreadyPlayed) return;
+
     if (reducedMotion) {
       setPreloaderDone(true);
       return;
@@ -33,7 +38,7 @@ export function Preloader() {
     ];
 
     return () => timers.forEach((id) => window.clearTimeout(id));
-  }, [reducedMotion, setPreloaderDone]);
+  }, [alreadyPlayed, reducedMotion, setPreloaderDone]);
 
   return (
     <AnimatePresence>
