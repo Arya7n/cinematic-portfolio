@@ -47,10 +47,18 @@ function Particles({ count = 100 }: { count?: number }) {
   const reducedMotion = useUIStore((s) => s.reducedMotion);
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3);
+    // Seeded generator keeps render pure and the particle field stable.
+    let seed = 0x9e3779b9;
+    const random = () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
     for (let i = 0; i < count; i += 1) {
-      arr[i * 3] = (Math.random() - 0.5) * 10;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 8;
-      arr[i * 3 + 2] = (Math.random() - 0.5) * 8;
+      arr[i * 3] = (random() - 0.5) * 10;
+      arr[i * 3 + 1] = (random() - 0.5) * 8;
+      arr[i * 3 + 2] = (random() - 0.5) * 8;
     }
     return arr;
   }, [count]);

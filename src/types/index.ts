@@ -55,7 +55,8 @@ export type Project = {
   contribution?: string[];
   architectureNotes?: string[];
   challenges?: string[];
-  placeholders?: string[];
+  /** Path under /public to a screenshot of the live project. */
+  image?: string;
 };
 
 export type NavItem = {

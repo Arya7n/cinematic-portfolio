@@ -17,7 +17,7 @@ export function Engineering() {
       className="relative border-t border-line section-block"
     >
       <div className="section-pad">
-        <p className="eyebrow mb-4 sm:mb-6">Scene 06 — Engineering</p>
+        <p className="eyebrow mb-4 sm:mb-6">Engineering</p>
         <TextReveal
           as="h2"
           text="How I build"

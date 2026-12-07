@@ -11,7 +11,7 @@ export function Experience() {
       className="relative border-t border-line section-block"
     >
       <div className="section-pad">
-        <p className="eyebrow mb-4 sm:mb-6">Scene 07 — Journey</p>
+        <p className="eyebrow mb-4 sm:mb-6">Experience</p>
         <TextReveal
           as="h2"
           text="Experience"

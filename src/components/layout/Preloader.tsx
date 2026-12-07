@@ -18,7 +18,6 @@ export function Preloader() {
 
   useEffect(() => {
     if (reducedMotion) {
-      setVisible(false);
       setPreloaderDone(true);
       return;
     }
@@ -38,7 +37,7 @@ export function Preloader() {
 
   return (
     <AnimatePresence>
-      {visible && (
+      {visible && !reducedMotion && (
         <motion.div
           className="fixed inset-0 z-[90] overflow-hidden bg-black"
           initial={{ opacity: 1 }}

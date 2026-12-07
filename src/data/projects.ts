@@ -1,6 +1,19 @@
 import type { Project } from "@/types";
 
-export const projects: Project[] = [
+/** Screenshots captured from each live deployment, stored in /public/projects. */
+const screenshots: Record<string, string> = {
+  "cursor-tracker": "/projects/cursor-tracker.png",
+  "orbital-07": "/projects/orbital-07.png",
+  apex: "/projects/apex.png",
+  "portfolio-os": "/projects/portfolio-os.png",
+  "time-machine": "/projects/time-machine.png",
+  cmiygl: "/projects/cmiygl.png",
+  cartify: "/projects/cartify.png",
+  "one-piece": "/projects/one-piece.png",
+  veloce: "/projects/veloce.png",
+};
+
+const baseProjects: Project[] = [
   {
     id: "devtunnel",
     slug: "devtunnel",
@@ -53,9 +66,6 @@ export const projects: Project[] = [
     live: "https://cursor-tracker-nu.vercel.app",
     overview:
       "Privacy-first usage hub that keeps Cursor login tokens on-device while syncing only aggregate plan metrics to a shared dashboard.",
-    placeholders: [
-      "Detailed architecture diagrams and challenge write-ups are not published on the source portfolio — expand when available.",
-    ],
   },
   {
     id: "whoport",
@@ -68,9 +78,6 @@ export const projects: Project[] = [
     github: "https://github.com/Arya7n/Who-Port",
     overview:
       "Local developer utility that identifies and safely stops whatever is holding a TCP port, including Docker containers.",
-    placeholders: [
-      "Detailed case-study sections are not available from the source portfolio.",
-    ],
   },
   {
     id: "request-replay",
@@ -91,9 +98,6 @@ export const projects: Project[] = [
     github: "https://github.com/Arya7n/Request-replay",
     overview:
       "DevTools extension for safe request capture, redaction, cURL export, and response diffing.",
-    placeholders: [
-      "Detailed case-study sections are not available from the source portfolio.",
-    ],
   },
   {
     id: "orbital-07",
@@ -114,9 +118,6 @@ export const projects: Project[] = [
     live: "https://orbital07.vercel.app/",
     overview:
       "Cinematic WebGL research-station experience where navigation and UI live inside the 3D environment.",
-    placeholders: [
-      "Detailed case-study sections are not available from the source portfolio.",
-    ],
   },
   {
     id: "apex",
@@ -130,9 +131,6 @@ export const projects: Project[] = [
     live: "https://apex-bikes.vercel.app/",
     overview:
       "Product experience for browsing and comparing motorcycles with a premium interface.",
-    placeholders: [
-      "Detailed case-study sections are not available from the source portfolio.",
-    ],
   },
   {
     id: "portfolio-os",
@@ -146,9 +144,6 @@ export const projects: Project[] = [
     live: "https://aryan-portfolio-os.vercel.app/",
     overview:
       "Desktop-OS style portfolio with windowed apps, terminal, recruiter mode, and Three.js wallpapers.",
-    placeholders: [
-      "Detailed case-study sections are not available from the source portfolio.",
-    ],
   },
   {
     id: "jobmate",
@@ -160,9 +155,6 @@ export const projects: Project[] = [
     github: "https://github.com/Arya7n/JobMate",
     overview:
       "Local-first job application assistant that keeps profile and resume data on-device.",
-    placeholders: [
-      "Detailed case-study sections are not available from the source portfolio.",
-    ],
   },
   {
     id: "time-machine",
@@ -175,9 +167,6 @@ export const projects: Project[] = [
     live: "https://time-travel-sage.vercel.app",
     overview:
       "Timeline-driven immersive site where the interface transforms with the selected year.",
-    placeholders: [
-      "Detailed case-study sections are not available from the source portfolio.",
-    ],
   },
   {
     id: "cmiygl",
@@ -190,9 +179,6 @@ export const projects: Project[] = [
     live: "https://cmiygl-arya7n.vercel.app",
     overview:
       "Creative passport-card generator inspired by Call Me If You Get Lost.",
-    placeholders: [
-      "Detailed case-study sections are not available from the source portfolio.",
-    ],
   },
   {
     id: "cartify",
@@ -205,9 +191,6 @@ export const projects: Project[] = [
     live: "https://cartifymern.vercel.app/",
     overview:
       "MERN e-commerce platform with payments, admin tools, invoices, and RBAC.",
-    placeholders: [
-      "Detailed case-study sections are not available from the source portfolio.",
-    ],
   },
   {
     id: "one-piece",
@@ -220,9 +203,6 @@ export const projects: Project[] = [
     live: "https://onepiece3js.vercel.app/",
     overview:
       "Browser-based open-world experience inspired by One Piece, built with Three.js.",
-    placeholders: [
-      "Detailed case-study sections are not available from the source portfolio.",
-    ],
   },
   {
     id: "veloce",
@@ -235,9 +215,6 @@ export const projects: Project[] = [
     live: "https://veloce-beta-cyan.vercel.app/",
     overview:
       "Interactive automotive showcase with vehicle exploration and engine sound design.",
-    placeholders: [
-      "Detailed case-study sections are not available from the source portfolio.",
-    ],
   },
   {
     id: "hrms",
@@ -250,9 +227,6 @@ export const projects: Project[] = [
     live: "https://hrms-three-black.vercel.app",
     overview:
       "HR dashboard focused on clear day-to-day operational workflows.",
-    placeholders: [
-      "Detailed case-study sections are not available from the source portfolio.",
-    ],
   },
   {
     id: "patent-research-workspace",
@@ -276,11 +250,13 @@ export const projects: Project[] = [
     github: "https://github.com/Arya7n/patent-dev",
     overview:
       "In-progress patent claim-chart workspace with PDF ingestion, vector search, and export pipelines.",
-    placeholders: [
-      "Project is marked in progress on the source portfolio; deeper case-study details are not published yet.",
-    ],
   },
 ];
+
+export const projects: Project[] = baseProjects.map((project) => ({
+  ...project,
+  image: screenshots[project.slug],
+}));
 
 export const featuredProjects = projects.filter((project) => project.featured);
 export const moreProjects = projects.filter((project) => !project.featured);

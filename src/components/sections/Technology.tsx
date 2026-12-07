@@ -16,7 +16,7 @@ export function Technology() {
   return (
     <section id="tech" className="relative border-t border-line section-block">
       <div className="section-pad">
-        <p className="eyebrow mb-4 sm:mb-6">Scene 04 — Technology</p>
+        <p className="eyebrow mb-4 sm:mb-6">Technology</p>
         <TextReveal
           as="h2"
           text="Ecosystem"

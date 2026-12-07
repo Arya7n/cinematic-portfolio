@@ -1,7 +1,38 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, GitBranch } from "lucide-react";
 import type { Project } from "@/types";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+
+function BulletSection({
+  title,
+  items,
+  tone,
+}: {
+  title: string;
+  items: string[];
+  tone: "accent" | "neutral";
+}) {
+  return (
+    <section className="glass rounded-2xl p-5 sm:p-7">
+      <h2 className="display text-2xl sm:text-3xl">{title}</h2>
+      <ul className="mt-4 space-y-3">
+        {items.map((item) => (
+          <li
+            key={item}
+            className={
+              tone === "accent"
+                ? "border-l border-accent/40 pl-4 text-sm text-muted"
+                : "border-l border-white/15 pl-4 text-sm text-muted"
+            }
+          >
+            {item}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export function ProjectDetail({ project }: { project: Project }) {
   return (
@@ -51,103 +82,58 @@ export function ProjectDetail({ project }: { project: Project }) {
           ))}
         </div>
 
-        <div className="mt-12 grid gap-4 sm:mt-16 sm:gap-6 lg:grid-cols-2 lg:gap-10">
-          <section className="glass rounded-2xl p-5 sm:p-7">
+        {project.image && (
+          <figure className="mt-12 sm:mt-16">
+            <div className="glass overflow-hidden rounded-2xl p-1.5 sm:p-2">
+              <Image
+                src={project.image}
+                alt={`${project.title} — screenshot of the live site`}
+                width={1440}
+                height={900}
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                className="h-auto w-full rounded-xl"
+                priority
+              />
+            </div>
+            {project.live && (
+              <figcaption className="mt-3 text-xs text-muted">
+                Captured from the live deployment.
+              </figcaption>
+            )}
+          </figure>
+        )}
+
+        <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-2 lg:gap-10">
+          <section className="glass rounded-2xl p-5 sm:p-7 lg:col-span-2">
             <h2 className="display text-2xl sm:text-3xl">Overview</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
               {project.overview ?? project.description}
             </p>
           </section>
 
-          <section className="glass rounded-2xl p-5 sm:p-7">
-            <h2 className="display text-2xl sm:text-3xl">Problem</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              {project.placeholders?.length
-                ? "[Placeholder] Detailed problem framing was not published on the source portfolio."
-                : "Solve a concrete developer or product workflow with a shipped end-to-end system."}
-            </p>
-          </section>
+          {project.architectureNotes?.length ? (
+            <BulletSection
+              title="Architecture"
+              items={project.architectureNotes}
+              tone="accent"
+            />
+          ) : null}
 
-          <section className="glass rounded-2xl p-5 sm:p-7">
-            <h2 className="display text-2xl sm:text-3xl">Architecture</h2>
-            {project.architectureNotes?.length ? (
-              <ul className="mt-4 space-y-3">
-                {project.architectureNotes.map((note) => (
-                  <li
-                    key={note}
-                    className="border-l border-accent/40 pl-4 text-sm text-muted"
-                  >
-                    {note}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                [Placeholder] Architecture write-up unavailable from source
-                content. Stack: {project.tech.join(", ")}.
-              </p>
-            )}
-          </section>
+          {project.contribution?.length ? (
+            <BulletSection
+              title="Contribution"
+              items={project.contribution}
+              tone="neutral"
+            />
+          ) : null}
 
-          <section className="glass rounded-2xl p-5 sm:p-7">
-            <h2 className="display text-2xl sm:text-3xl">Contribution</h2>
-            {project.contribution?.length ? (
-              <ul className="mt-4 space-y-3">
-                {project.contribution.map((item) => (
-                  <li
-                    key={item}
-                    className="border-l border-white/15 pl-4 text-sm text-muted"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                [Placeholder] Role and contribution details beyond the public
-                description were not available on the source portfolio.
-              </p>
-            )}
-          </section>
-
-          <section className="glass rounded-2xl p-5 sm:p-7">
-            <h2 className="display text-2xl sm:text-3xl">Technical challenges</h2>
-            {project.challenges?.length ? (
-              <ul className="mt-4 space-y-3">
-                {project.challenges.map((item) => (
-                  <li
-                    key={item}
-                    className="border-l border-white/15 pl-4 text-sm text-muted"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                [Placeholder] Challenge notes were not published on the source
-                portfolio.
-              </p>
-            )}
-          </section>
-
-          <section className="glass rounded-2xl p-5 sm:p-7">
-            <h2 className="display text-2xl sm:text-3xl">Screenshots</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              [Placeholder] No project screenshots were available on the source
-              site. Live demo and GitHub links above are the visual references.
-            </p>
-            {project.live && (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 inline-flex items-center gap-2 text-sm text-accent"
-              >
-                Open live experience <ArrowUpRight className="size-4" />
-              </a>
-            )}
-          </section>
+          {project.challenges?.length ? (
+            <BulletSection
+              title="Technical challenges"
+              items={project.challenges}
+              tone="neutral"
+            />
+          ) : null}
         </div>
       </div>
     </article>

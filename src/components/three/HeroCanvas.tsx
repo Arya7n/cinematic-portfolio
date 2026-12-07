@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useSyncExternalStore } from "react";
 import { useUIStore } from "@/store/ui";
 
 const R3FCanvas = dynamic(
@@ -17,6 +17,25 @@ const ChromeSculpture = dynamic(
   { ssr: false },
 );
 
+let webglSupport: boolean | null = null;
+
+function subscribeNoop() {
+  return () => {};
+}
+
+function detectWebGL(): boolean {
+  if (webglSupport !== null) return webglSupport;
+  try {
+    const canvas = document.createElement("canvas");
+    webglSupport = Boolean(
+      canvas.getContext("webgl") || canvas.getContext("experimental-webgl"),
+    );
+  } catch {
+    webglSupport = false;
+  }
+  return webglSupport;
+}
+
 function WebGLFallback() {
   return (
     <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(79,140,255,0.18),transparent_55%),linear-gradient(180deg,#0a0a0a,#050505)]" />
@@ -26,23 +45,16 @@ function WebGLFallback() {
 export function HeroCanvas() {
   const reducedMotion = useUIStore((s) => s.reducedMotion);
   const isTouch = useUIStore((s) => s.isTouch);
-  const [supported, setSupported] = useState(true);
-  const [ready, setReady] = useState(false);
+  // null on the server / first render, boolean once measured on the client.
+  const supported = useSyncExternalStore(
+    subscribeNoop,
+    detectWebGL,
+    () => null,
+  );
 
-  useEffect(() => {
-    try {
-      const canvas = document.createElement("canvas");
-      const gl =
-        canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-      setSupported(Boolean(gl));
-    } catch {
-      setSupported(false);
-    }
-    setReady(true);
-  }, []);
-
-  if (!ready) return <WebGLFallback />;
-  if (!supported || reducedMotion) return <WebGLFallback />;
+  if (supported === null || !supported || reducedMotion) {
+    return <WebGLFallback />;
+  }
 
   return (
     <div className="absolute inset-0">

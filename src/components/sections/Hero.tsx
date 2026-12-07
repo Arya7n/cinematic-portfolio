@@ -131,8 +131,8 @@ export function Hero() {
               data-hero-support
               className="mt-5 max-w-xl text-[0.95rem] leading-relaxed text-silver opacity-0 sm:mt-6 sm:text-base md:text-lg"
             >
-              {profile.title}. Backend systems, realtime products, and crafted
-              interfaces — shipped end to end.
+              {profile.title}. Building scalable backend systems and modern web
+              apps with Node.js, TypeScript, NestJS, React, and Next.js.
             </p>
             <div
               data-hero-support

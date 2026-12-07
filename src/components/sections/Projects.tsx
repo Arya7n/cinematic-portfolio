@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
@@ -13,7 +14,7 @@ export function Projects() {
       <div className="section-pad">
         <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-6">
           <div>
-            <p className="eyebrow mb-4 sm:mb-6">Scene 05 — Selected work</p>
+            <p className="eyebrow mb-4 sm:mb-6">Selected work</p>
             <TextReveal
               as="h2"
               text="Projects"
@@ -53,15 +54,27 @@ export function Projects() {
                     {project.description}
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-2 md:justify-end">
-                  {project.tech.slice(0, 5).map((tech) => (
-                    <span
-                      key={tech}
-                      className="glass-chip rounded-full px-3 py-1 text-[11px] text-silver sm:text-xs"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                <div className="flex flex-col gap-4 md:items-end">
+                  {project.image && (
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} screenshot`}
+                      width={1440}
+                      height={900}
+                      sizes="(min-width: 768px) 360px, 100vw"
+                      className="aspect-video w-full rounded-xl border border-white/10 object-cover object-top transition duration-500 group-hover:border-white/30 md:max-w-sm"
+                    />
+                  )}
+                  <div className="flex flex-wrap gap-2 md:justify-end">
+                    {project.tech.slice(0, 5).map((tech) => (
+                      <span
+                        key={tech}
+                        className="glass-chip rounded-full px-3 py-1 text-[11px] text-silver sm:text-xs"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </Link>
             </Reveal>
@@ -80,6 +93,16 @@ export function Projects() {
                   )}
                   data-cursor="view"
                 >
+                  {project.image && (
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} screenshot`}
+                      width={1440}
+                      height={900}
+                      sizes="(min-width: 1280px) 380px, (min-width: 768px) 45vw, 100vw"
+                      className="mb-5 aspect-video w-full rounded-lg border border-white/10 object-cover object-top"
+                    />
+                  )}
                   <div className="flex items-start justify-between gap-4">
                     <h3 className="display text-2xl group-hover:text-accent">
                       {project.title}

@@ -8,7 +8,7 @@ export function About() {
   return (
     <section id="about" className="relative border-t border-line section-block">
       <div className="section-pad">
-        <p className="eyebrow mb-4 sm:mb-6">Scene 03 — About</p>
+        <p className="eyebrow mb-4 sm:mb-6">About</p>
         <TextReveal
           as="h2"
           text="Profile"

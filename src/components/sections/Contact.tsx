@@ -13,7 +13,7 @@ export function Contact() {
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(79,140,255,0.14),transparent_40%)]" />
       <div className="section-pad relative">
-        <p className="eyebrow mb-4 sm:mb-6">Scene 08 — Outro</p>
+        <p className="eyebrow mb-4 sm:mb-6">Contact</p>
         <TextReveal
           as="h2"
           text={profile.contactHeadline}
