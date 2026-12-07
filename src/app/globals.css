@@ -43,6 +43,13 @@ html {
   color: var(--white);
   scroll-behavior: auto;
   -webkit-text-size-adjust: 100%;
+  /* Hide the page scrollbar; scrolling itself is unaffected. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
