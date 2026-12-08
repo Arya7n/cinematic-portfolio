@@ -20,6 +20,10 @@ export function About() {
             <p className="max-w-3xl text-base leading-relaxed text-silver sm:text-xl md:text-2xl md:leading-relaxed">
               {profile.summary}
             </p>
+            <p className="mt-6 max-w-3xl text-sm leading-relaxed text-silver sm:text-base">
+              <span className="eyebrow mr-3 text-accent">Now</span>
+              {profile.statusLine}
+            </p>
           </Reveal>
 
           <Reveal delay={0.1}>
