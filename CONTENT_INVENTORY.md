@@ -149,7 +149,7 @@ Node.js, TypeScript, NestJS, React, Next.js, Electron, MongoDB, PostgreSQL, Pris
 
 ## 7. Assets
 
-| Asset | Status |
+| Asset | Status | 
 |---|---|
 | Project screenshots / images | **Missing** — live site has 0 `<img>` tags; no project thumbnails to reuse |
 | 3D models | **Missing** — none in this repo or on live site |

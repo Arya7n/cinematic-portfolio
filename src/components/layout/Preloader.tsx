@@ -7,7 +7,7 @@ import { useUIStore } from "@/store/ui";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const cinematic = [0.76, 0, 0.24, 1] as const;
-
+ 
 export function Preloader() {
   const setPreloaderDone = useUIStore((s) => s.setPreloaderDone);
   const reducedMotion = useUIStore((s) => s.reducedMotion);
