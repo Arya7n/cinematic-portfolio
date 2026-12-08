@@ -150,6 +150,9 @@ export function Hero() {
               <MagneticButton href="#contact" dataCursor="mail">
                 Get in touch
               </MagneticButton>
+              <MagneticButton href={profile.resume} dataCursor="open">
+                Resume
+              </MagneticButton>
             </div>
           </div>
 
