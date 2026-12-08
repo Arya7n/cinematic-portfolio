@@ -12,7 +12,13 @@ import { Technology } from "@/components/sections/Technology";
 
 export default function HomePage() {
   return (
-    <main className="relative">
+    <main id="content" className="relative">
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-[#050505]"
+      >
+        Skip to content
+      </a>
       <Preloader />
       <Navigation />
       <SectionIndicator />
