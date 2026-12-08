@@ -2,7 +2,7 @@ import { profile } from "./profile";
 
 export const site = {
   name: "Aryan — Cinematic Portfolio",
-  url: "https://github.com/Arya7n/cinematic-portfolio",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-arya7n.vercel.app",
   locale: "en_US",
   title: `${profile.name} — ${profile.shortTitle}`,
   description: profile.metaDescription,
